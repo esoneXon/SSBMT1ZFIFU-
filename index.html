@@ -261,37 +261,68 @@
             </div>
         </div>
     </section>
-    <section class="bg-dec hidden-section">
+<section class="bg-dec hidden-section show">
         <div class="texture-overlay"></div>
         <div class="title-group">
             <span class="month-script">Desember</span><br>
             <h1 class="year-serif">2025</h1>
         </div>
+        
         <div class="gallery-container">
-            <div class="dymo-label" style="--rot: 10deg; top: 8%; left: 10%; background: #eee; color: #111; z-index: 25; position: absolute; transition-delay: 0.8s;">SKETCHWARE & JAVA</div>
-            
-            <div class="photo-item f-music-light size-m" style="--rot: -6deg; top: 15%; left: 15%; z-index: 10; transition-delay: 0.2s;">
-                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&q=80" alt="Code">
+            <div class="sticker-item pop-art" style="--rot: 12deg; top: 5%; right: 15%; transition-delay: 1s;">YES!</div>
+            <div class="sticker-item dymo-label" style="--rot: -5deg; bottom: 10%; left: 10%; transition-delay: 1.2s;">END OF YEAR 2025</div>
+
+            <div class="photo-item f-browser size-wide" style="--rot: -4deg; top: 10%; left: 5%; z-index: 10; transition-delay: 0.2s;">
+                <img src="https://i.ibb.co.com/bRWY75JT/photo-2026-05-15-18-59-27.jpg" alt="Memory 1">
             </div>
-            <div class="photo-item f-macos size-wide" style="--rot: 5deg; top: 10%; left: 45%; z-index: 11; transition-delay: 0.3s;">
-                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80" alt="Laptop">
+
+            <div class="photo-item f-music-dark size-m" style="--rot: 6deg; top: 5%; left: 45%; z-index: 200; transition-delay: 0.3s;">
+                <img src="https://i.ibb.co.com/ZRBcJ43Z/photo-2026-05-15-18-59-26.jpg" alt="Memory 2">
             </div>
-            <div class="photo-item f-film-orange size-l" style="--rot: -2deg; top: 45%; left: 10%; z-index: 15; transition-delay: 0.4s;">
-                <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=500&q=80" alt="Study">
+
+            <div class="photo-item f-polaroid-kiss size-l" style="--rot: -8deg; top: 40%; left: 10%; z-index: 15; transition-delay: 0.4s;">
+                <div class="tape"></div>
+                <img src="https://i.ibb.co.com/23t89tBm/photo-2026-05-15-18-59-25-2.jpg" alt="Memory 3">
             </div>
-            <div class="photo-item f-polaroid-black size-s" style="--rot: 8deg; top: 38%; left: 45%; z-index: 16; transition-delay: 0.5s;">
-                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=80" alt="Matrix">
+
+            <div class="photo-item f-digicam-silver size-s" style="--rot: 10deg; top: 35%; right: 15%; z-index: 11; transition-delay: 0.5s;">
+                <img src="https://i.ibb.co.com/mC9hjZ2V/photo-2026-05-15-18-59-25.jpg" alt="Memory 4">
             </div>
-            <div class="photo-item f-digicam-black size-square" style="--rot: -5deg; top: 55%; left: 60%; z-index: 14; transition-delay: 0.6s;">
-                <img src="https://images.unsplash.com/photo-1607799279861-4dd99b853823?w=500&q=80" alt="Screen">
+
+            <div class="photo-item f-notepad size-m" style="--rot: -2deg; bottom: 10%; right: 25%; z-index: 14; transition-delay: 0.6s;">
+                <img src="https://i.ibb.co.com/DgmgXTHJ/photo-2026-05-15-18-59-24.jpg" alt="Memory 5">
             </div>
-            <div class="photo-item f-tape-only size-s" style="--rot: -12deg; top: 25%; right: 5%; z-index: 13; transition-delay: 0.7s;">
-                <div class="tape" style="transform: rotate(15deg);"></div>
-                <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=400&q=80" alt="Tech">
+
+            <div class="photo-item f-torn size-wide" style="--rot: 5deg; top: 55%; left: 40%; z-index: 13; transition-delay: 0.7s;">
+                <img src="https://i.ibb.co.com/DffKxfGh/photo-2026-05-15-18-59-23.jpg" alt="Memory 6">
             </div>
         </div>
     </section>
 
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.hidden-section').forEach((el) => observer.observe(el));
+
+        // Interaksi Klik untuk menaikkan z-index
+        let topZ = 200;
+        document.querySelectorAll('.photo-item, .sticker-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.zIndex = topZ++;
+                this.animate([
+                    { transform: 'scale(1) rotate(var(--rot))' },
+                    { transform: 'scale(1.1) rotate(0deg)' },
+                    { transform: 'scale(1) rotate(var(--rot))' }
+                ], { duration: 300 });
+            });
+        });
+    </script>
     <section class="bg-jan hidden-section">
         <div class="texture-overlay"></div>
         <div class="title-group">
