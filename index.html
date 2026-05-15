@@ -161,6 +161,160 @@
             .tape { width: 60px; height: 18px; margin-left: -30px; top: -8px;}
         }
     </style>
+    <style>
+        /* --- RESET & GLOBAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #111; 
+            color: #fff; 
+            overflow-x: hidden; 
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .texture-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://www.transparenttextures.com/patterns/crumpled-paper.png'); opacity: 0.6; z-index: 1; pointer-events: none; mix-blend-mode: overlay; }
+
+        section { min-height: 120vh; padding: 100px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; border-bottom: 5px dashed rgba(255,255,255,0.4); box-shadow: inset 0 0 80px rgba(0,0,0,0.6); }
+
+        /* --- BACKGROUND MARET --- */
+        .bg-mar { background-color: #065f46; background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(255,255,255,0.08) 50px, rgba(255,255,255,0.08) 100px); }
+
+        /* --- TIPOGRAFI --- */
+        .title-group { position: relative; z-index: 200; text-align: center; margin-bottom: 40px; }
+        .month-script { font-family: 'Rock Salt', cursive; font-size: 3rem; color: rgba(255,255,255,0.9); transform: rotate(-5deg); margin-bottom: -40px; display: inline-block; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+        .year-serif { font-family: 'Playfair Display', serif; font-size: 7.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 5px; line-height: 0.8; color: transparent; -webkit-text-stroke: 2px #fff; text-shadow: 10px 10px 20px rgba(0,0,0,0.4); }
+
+        /* --- GALLERY CONTAINER (DESKTOP) --- */
+        .gallery-container { position: relative; width: 100%; max-width: 1100px; height: 750px; z-index: 10; margin: 0 auto; }
+        .gallery-container.massive-grid { height: 1600px; margin-top: 20px;}
+
+        .photo-item { position: absolute; box-shadow: 10px 15px 35px rgba(0,0,0,0.5); transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); cursor: pointer; opacity: 0; transform: translateY(150px) scale(0.5) rotate(var(--rot, 0deg)); z-index: 10;}
+        .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        /* Ukuran Desktop */
+        .size-s { width: 140px; height: 160px; } 
+        .size-m { width: 170px; height: 200px; } 
+        .size-l { width: 220px; height: 260px; } 
+        .size-wide { width: 220px; height: 160px; }
+        .size-square { width: 180px; height: 180px; }
+
+        .tape { position: absolute; height: 25px; width: 80px; top: -12px; left: 50%; margin-left: -40px; background-color: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 3px rgba(0,0,0,0.2); backdrop-filter: blur(4px); z-index: 5; clip-path: polygon(0 5%, 5% 0, 95% 5%, 100% 0, 95% 95%, 100% 100%, 5% 95%, 0 100%); }
+
+        /* --- BINGKAI LIBRARY --- */
+        .f-win95 { background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff; padding: 4px; padding-top: 25px; } .f-win95::before { content: 'IMG.jpg'; position: absolute; top: 3px; left: 3px; right: 3px; height: 18px; background: #0000a0; color: #fff; font-family: monospace; font-size: 11px; line-height: 18px; padding-left: 5px; font-weight: bold; }
+        .f-music-dark { background: #282828; border-radius: 10px; padding: 10px; padding-bottom: 50px; } .f-music-dark img { border-radius: 5px; } .f-music-dark::after { content: '⏪ ⏸ ⏩'; position: absolute; bottom: 15px; width: 100%; left: 0; text-align: center; color: #fff; font-size: 12px; }
+        .f-polaroid-basic { background: #fff; padding: 10px 10px 35px 10px; }
+        .f-gold-thick { background: #fff; padding: 10px; border: 8px ridge #d4af37; }
+        .f-digicam-silver { background: linear-gradient(135deg, #e0e0e0, #999); border-radius: 6px; padding: 8px 35px 8px 8px; border: 1px solid #666; } .f-digicam-silver img { border: 3px solid #111; } 
+        .f-film-black { background: #111; padding: 15px 8px; border-left: 8px dotted #fff; border-right: 8px dotted #fff; }
+        .f-paint { background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff; padding: 4px; padding-top: 20px; padding-left: 20px; } .f-paint::before { content: 'Paint'; position: absolute; top: 2px; left: 2px; right: 2px; height: 14px; background: #0000a0; color: #fff; font-family: sans-serif; font-size: 9px; line-height: 14px; padding-left: 5px; } 
+        .f-red-sweet { background: #fff; border: 10px solid #b91c1c; }
+        .f-album-black { background: #1a1a1a; padding: 10px; position: relative; } .f-album-black::before { content: ''; position: absolute; top: 4px; left: 4px; width: 15px; height: 15px; border-top: 2px solid #ddd; border-left: 2px solid #ddd; }
+        .f-macos { background: #fff; border: 1px solid #000; padding: 2px; padding-top: 15px; box-shadow: 3px 3px 0px #000; } .f-macos::before { content: '≡ System'; position: absolute; top: 0; left: 0; width: 100%; height: 14px; border-bottom: 1px solid #000; text-align: center; font-family: sans-serif; font-size: 9px; line-height: 14px; color: #000; background: #ddd; }
+        .f-polaroid-kiss { background: #fff; padding: 10px 10px 45px 10px; } .f-polaroid-kiss::after { content: '💋'; position: absolute; bottom: 8px; left: 15px; font-size: 1.5rem; }
+        .f-notepad { background: #fff; border: 2px solid #c0c0c0; border-top: 20px solid #0000a0; padding: 8px; } .f-notepad::before { content: 'Notes.txt'; position: absolute; top: -16px; left: 5px; color: #fff; font-family: sans-serif; font-size: 9px; }
+        .f-browser { background: #fff; border: 2px solid #808080; border-top: 25px solid #0000a0; padding: 2px; } .f-browser::before { content: 'e Explorer'; position: absolute; top: -20px; left: 5px; color: #fff; font-family: sans-serif; font-size: 10px; font-weight: bold; }
+        .f-wood { background: #fff; padding: 8px; border: 12px solid #654321; outline: 2px solid #3e2723; }
+        .f-polaroid-black { background: #111; border: 1px solid #333; padding: 10px 10px 40px 10px; color: #fff; } .f-polaroid-black::after { content: 'midnight ⋆'; font-family: 'Rock Salt', cursive; position: absolute; bottom: 10px; left: 0; width: 100%; text-align: center; font-size: 0.8rem; }
+        .f-stamp { background: #fdfdfd; padding: 10px; border: 3px dotted #ccc; box-shadow: 0 0 0 6px #fdfdfd; }
+        .f-torn { background: #fff; padding: 8px; padding-bottom: 25px; clip-path: polygon(0 0, 100% 0, 100% 95%, 95% 100%, 90% 95%, 85% 100%, 80% 95%, 75% 100%, 70% 95%, 65% 100%, 60% 95%, 55% 100%, 50% 95%, 45% 100%, 40% 95%, 35% 100%, 30% 95%, 25% 100%, 20% 95%, 15% 100%, 10% 95%, 5% 100%, 0 95%); }
+        .f-gold-thin { background: #fff; padding: 4px; border: 3px double #b8860b; outline: 3px solid #daa520; }
+        .f-blueprint { background: #1e3a8a; padding: 12px; border: 2px dashed #60a5fa; }
+        .f-neon { background: #000; padding: 8px; border: 3px solid #ec4899; box-shadow: 0 0 10px #ec4899; }
+        .f-tape-only { background: transparent; padding: 0; box-shadow: 4px 4px 10px rgba(0,0,0,0.5); } .f-tape-only img { border-radius: 4px; }
+        .f-hologram { background: linear-gradient(45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb); padding: 6px; border-radius: 4px; }
+        .f-polaroid-love { background: #fff; padding: 10px 10px 40px 10px; } .f-polaroid-love::after { content: 'i love you <3'; font-family: 'Caveat', cursive; position: absolute; bottom: 5px; left: 0; width: 100%; text-align: center; color: #111; font-size: 1.4rem; }
+        .f-folder { background: #fef08a; padding: 5px; border-radius: 0 5px 5px 5px; border: 1px solid #ca8a04; padding-top: 15px;} .f-folder::before { content: ''; position: absolute; top: -8px; left: -1px; width: 40%; height: 10px; background: #fef08a; border: 1px solid #ca8a04; border-bottom: none; border-radius: 4px 4px 0 0; }
+        .f-film-blue { background: #1e3a8a; padding: 15px 8px; border-left: 8px dashed #93c5fd; border-right: 8px dashed #93c5fd; }
+        .f-film-orange { background: #d97706; padding: 15px 8px; border-left: 8px dashed #fff; border-right: 8px dashed #fff; }
+        .f-error { background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff; padding: 4px; padding-top: 25px; padding-bottom: 30px; } .f-error::before { content: 'Error'; position: absolute; top: 3px; left: 3px; right: 3px; height: 18px; background: #0000a0; color: #fff; font-family: sans-serif; font-size: 11px; line-height: 18px; padding-left: 5px; } .f-error::after { content: '[ OK ]'; position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); border: 1px solid #111; padding: 2px 10px; font-family: sans-serif; font-size: 10px; background: #c0c0c0; }
+
+        /* --- STIKER --- */
+        .sticker-item { position: absolute; opacity: 0; transform: scale(0) rotate(var(--rot, 0deg)); filter: drop-shadow(4px 6px 8px rgba(0,0,0,0.4)); transition: all 0.4s ease; cursor: pointer; z-index: 100; }
+        .dymo-label { background: #222; color: #fff; font-family: monospace; font-size: 1rem; padding: 4px 10px; letter-spacing: 1px; border-radius: 2px; }
+        .pop-art { font-family: 'Bangers', cursive; font-size: 3.5rem; color: #fde047; text-shadow: 3px 3px 0 #ef4444, 5px 5px 0 #111; }
+
+        /* --- ANIMASI --- */
+        .show .photo-item { transform: translateY(0) scale(1) rotate(var(--rot, 0deg)); opacity: 1; transition-delay: calc(0.04s * var(--i)); }
+        .show .sticker-item { animation: popSticker 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; transition-delay: calc(0.1s * var(--i));}
+
+        @keyframes popSticker { 0% { opacity: 0; transform: scale(0) rotate(0deg); } 100% { opacity: 1; transform: scale(1) rotate(var(--rot)); } }
+
+        .photo-item:hover { transform: scale(1.15) rotate(0deg) !important; z-index: 150 !important; box-shadow: 15px 30px 50px rgba(0,0,0,0.9); }
+
+        /* ============================================================== */
+        /* --- PERBAIKAN RESPONSIVE MOBILE (2-3 FOTO PER BARIS) --- */
+        /* ============================================================== */
+        @media (max-width: 768px) {
+            .year-serif { font-size: 4rem; } 
+            .month-script { font-size: 2.2rem; margin-bottom: -15px;}
+            section { padding: 50px 0; min-height: 100vh; }
+            
+            /* Wadah diubah menjadi Flex Grid Horizontal */
+            .gallery-container, .gallery-container.massive-grid { 
+                height: auto !important; 
+                display: flex; 
+                flex-direction: row; 
+                flex-wrap: wrap; /* Izinkan foto turun ke baris baru */
+                justify-content: center; /* Push baris ke tengah */
+                align-items: center; /* Ratakan vertikal dalam baris */
+                padding: 30px 10px 50px 10px;
+                gap: 5px; /* Jarak antar foto */
+            }
+            
+            /* Matikan posisi absolut agar foto menyusun diri di Flex Grid */
+            .gallery-container .photo-item, 
+            .gallery-container .sticker-item {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                margin: 0 !important; /* Reset margin desktop */
+            }
+            
+            /* Paksa Ukuran Foto untuk Grid Mobile (Mengecil agar muat 2-3) */
+            /* Menggunakan calc(33% - gap) agar muat 3 per baris di layar medium, 2 di layar sangat kecil */
+            .photo-item {
+                flex: 0 0 calc(33.33% - 10px); /* Dasar 3 foto per baris */
+                min-width: 100px; /* Batas minimal agar tidak terlalu kecil */
+                max-width: 150px; /* Batas maksimal */
+                height: auto !important; /* Biarkan tinggi menyesuaikan */
+                aspect-ratio: auto !important; /* Reset aspect-ratio jika ada */
+            }
+
+            /* Override semua ukuran desktop menjadi satu ukuran grid mobile */
+            .size-s, .size-m, .size-l, .size-wide, .size-square {
+                width: 100% !important; /* Mengikuti ukuran flex parent */
+                height: auto !important;
+            }
+            
+            /* Stiker tetap center-focused dan tidak ikut grid */
+            .gallery-container .sticker-item {
+                flex: 0 0 100%; /* Paksa satu baris penuh */
+                display: flex;
+                justify-content: center;
+                margin: 20px 0 !important;
+            }
+            
+            /* Menyesuaikan ukuran stiker di mobile */
+            .pop-art { font-size: 2.2rem; }
+            .dymo-label { font-size: 0.8rem; padding: 3px 8px; }
+
+            /* Menyesuaikan selotip di mobile */
+            .tape { width: 50px; height: 18px; margin-left: -25px; top: -8px;}
+        }
+        
+        /* Penyesuaian khusus untuk layar sangat kecil (Portrait HP jadul) */
+        @media (max-width: 380px) {
+            .photo-item {
+                flex: 0 0 calc(50% - 10px); /* Dasar 2 foto per baris jika layar sempit */
+            }
+        }
+    </style>
 </head>
 <body>
 
